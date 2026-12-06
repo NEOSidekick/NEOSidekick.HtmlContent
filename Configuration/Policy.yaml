@@ -1,23 +1,13 @@
 ##
-# Restrict creation and editing of `NEOSidekick.HtmlContent:Content.Html` to admins
+# Only the role `NEOSidekick.HtmlContent:Editor` and administrators may create, edit and remove
+# `NEOSidekick.HtmlContent:Content.Html` nodes. The HtmlContentCommandHook tags every HTML node
+# with `neosidekick.htmlcontent` and checks this privilege when a node is created.
 ##
 privilegeTargets:
-  'Neos\ContentRepository\Security\Authorization\Privilege\Node\CreateNodePrivilege':
-    'NEOSidekick.HtmlContent:Create':
-      label: 'Create a new html node'
-      matcher: 'createdNodeIsOfType("NEOSidekick.HtmlContent:Content.Html")'
-  'Neos\ContentRepository\Security\Authorization\Privilege\Node\EditNodePrivilege':
-    'NEOSidekick.HtmlContent:Edit':
-      label: 'Edit a html node'
-      matcher: 'nodeIsOfType("NEOSidekick.HtmlContent:Content.Html")'
-  'Neos\ContentRepository\Security\Authorization\Privilege\Node\RemoveNodePrivilege':
-    'NEOSidekick.HtmlContent:Remove':
-      label: 'Remove a html node'
-      matcher: 'nodeIsOfType("NEOSidekick.HtmlContent:Content.Html")'
-  'Neos\ContentRepository\Security\Authorization\Privilege\Node\EditNodePropertyPrivilege':
-    'NEOSidekick.HtmlContent:EditProperty':
-      label: 'Edit a html node property'
-      matcher: 'nodeIsOfType("NEOSidekick.HtmlContent:Content.Html")'
+  'Neos\Neos\Security\Authorization\Privilege\EditNodePrivilege':
+    'NEOSidekick.HtmlContent:EditHtmlContent':
+      label: 'Create, edit and remove HTML content nodes'
+      matcher: 'neosidekick.htmlcontent'
 
 roles:
   ##
@@ -29,22 +19,10 @@ roles:
     label: 'Html Content Editor'
     description: 'A user with this role is able to create, edit and delete html content nodes.'
     privileges:
-      - privilegeTarget: 'NEOSidekick.HtmlContent:Create'
-        permission: GRANT
-      - privilegeTarget: 'NEOSidekick.HtmlContent:Edit'
-        permission: GRANT
-      - privilegeTarget: 'NEOSidekick.HtmlContent:Remove'
-        permission: GRANT
-      - privilegeTarget: 'NEOSidekick.HtmlContent:EditProperty'
+      - privilegeTarget: 'NEOSidekick.HtmlContent:EditHtmlContent'
         permission: GRANT
 
   'Neos.Neos:Administrator':
     privileges:
-      - privilegeTarget: 'NEOSidekick.HtmlContent:Create'
-        permission: GRANT
-      - privilegeTarget: 'NEOSidekick.HtmlContent:Edit'
-        permission: GRANT
-      - privilegeTarget: 'NEOSidekick.HtmlContent:Remove'
-        permission: GRANT
-      - privilegeTarget: 'NEOSidekick.HtmlContent:EditProperty'
+      - privilegeTarget: 'NEOSidekick.HtmlContent:EditHtmlContent'
         permission: GRANT

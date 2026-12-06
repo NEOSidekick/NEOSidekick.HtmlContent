@@ -12,3 +12,9 @@ Neos:
   Fusion:
     defaultContext:
       NEOSidekickHtmlContent: 'NEOSidekick\HtmlContent\Eel\Helper'
+  ContentRepositoryRegistry:
+    presets:
+      'default':
+        commandHooks:
+          'NEOSidekick.HtmlContent:HtmlContentPrivilege':
+            factoryObjectName: NEOSidekick\HtmlContent\ContentRepository\HtmlContentCommandHookFactory
