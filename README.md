@@ -41,15 +41,47 @@ An older video walkthrough is on [YouTube](https://youtu.be/QLe6tRWsYWQ).
 
 *The development and the public-releases of this package are generously sponsored by [Code Q Web Factory](http://codeq.at).*
 
+## Compatibility
+
+| Package version | Neos version |
+|-----------------|--------------|
+| 1.x, 2.x        | 8 and older  |
+| 3.x             | 9            |
+
 ## Installation
 
-NEOSidekick.HtmlContent is available via packagist. `"neosidekick/htmlcontent" : "~2.0"` to the require section of the composer.json or run:
+NEOSidekick.HtmlContent is available via packagist. Add `"neosidekick/htmlcontent" : "~3.0"` for Neos 9 (`~2.0` for Neos 8) to the require section of the composer.json or run:
 
 ```bash
 composer require neosidekick/htmlcontent
 ```
 
 We use semantic-versioning so every breaking change will increase the major-version number.
+
+## Permissions
+
+Only users with the role `NEOSidekick.HtmlContent:Editor` and administrators may create, edit, hide, move and remove HTML content nodes. The role is abstract: add it as a parent role to one of your own roles.
+
+Neos 9 checks edit permissions with subtree tags, not with node types. The package therefore tags every HTML content node with `neosidekick.htmlcontent`, and the privilege target `NEOSidekick.HtmlContent:EditHtmlContent` grants editing of nodes with this tag. A command hook adds the tag to new, copied and translated HTML content nodes, and denies creating them to users without the privilege.
+
+Differences to 2.x:
+
+* Users without the role still see the HTML content element in the insert dialog. Creating it fails with an error, because the Neos 9 UI does not hide disallowed node types yet.
+* Nodes that were not created through the content repository, for example after a site import or the migration from Neos 8, are not tagged and not protected. Tag them once with:
+
+```bash
+./flow htmlcontent:tagnodes
+```
+
+The command tags the nodes in the live workspace. Other workspaces get the tags when they are synchronized. The command hook is registered for the content repository preset `default`. If your content repository uses another preset, register `NEOSidekick\HtmlContent\ContentRepository\HtmlContentCommandHookFactory` under `commandHooks` there.
+
+## Upgrade from 2.x (Neos 8) to 3.x (Neos 9)
+
+1. Still on Neos 8 with 2.x: if your content contains `CodeQ.HtmlContent:Content.Html` nodes, run the node migration of 2.x, which renames them to `NEOSidekick.HtmlContent:Content.Html`: `./flow node:migrate 20240619160000`. 3.x no longer contains this migration.
+2. Upgrade to Neos 9 and 3.x and migrate the content.
+3. Run `./flow htmlcontent:tagnodes`, so that the HTML content nodes are protected again.
+
+In the backend preview mode, the HTML content is now rendered like in the frontend, including JavaScript. 2.x removed the JavaScript in every backend mode.
 
 ## You want to define your own NodeType or different Fusion?
 
@@ -90,11 +122,11 @@ You can run the tests using PHPUnit.
 If you are using ddev (recommended):
 
 ```bash
-ddev exec bin/phpunit -c UnitTests.xml DistributionPackages/NEOSidekick.HtmlContent/Tests/Unit
+ddev exec bin/phpunit -c Build/BuildEssentials/PhpUnit/UnitTests.xml DistributionPackages/NEOSidekick.HtmlContent/Tests/Unit
 ```
 
 If you are running it directly:
 
 ```bash
-bin/phpunit -c UnitTests.xml DistributionPackages/NEOSidekick.HtmlContent/Tests/Unit
+bin/phpunit -c Build/BuildEssentials/PhpUnit/UnitTests.xml DistributionPackages/NEOSidekick.HtmlContent/Tests/Unit
 ```
