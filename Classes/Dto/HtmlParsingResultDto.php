@@ -7,7 +7,7 @@ use Neos\Eel\ProtectedContextAwareInterface;
 use Neos\Flow\Annotations as Flow;
 
 /**
- * @Flow\ValueObject
+ * @Flow\ValueObject(embedded=false)
  */
 class HtmlParsingResultDto implements ProtectedContextAwareInterface
 {

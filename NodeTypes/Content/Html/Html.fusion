@@ -1,6 +1,6 @@
 prototype(NEOSidekick.HtmlContent:Content.Html) < prototype(Neos.Neos:ContentComponent) {
     html = ${q(node).property('html')}
-    renderJavaScript = ${!node.context.inBackend}
+    renderJavaScript = ${!renderingMode.isEdit}
     isEditable = true
 
     @context.isEditable = ${this.isEditable}
@@ -11,25 +11,25 @@ prototype(NEOSidekick.HtmlContent:Content.Html) < prototype(Neos.Neos:ContentCom
         postProcessedHtml = ${NEOSidekickHtmlContent.postProcessHtml(props.html)}
         htmlIsValid = ${!this.postProcessedHtml.hasErrors()}
         sanitizedHtml = ${props.renderJavaScript ? this.postProcessedHtml.getHtml() : this.postProcessedHtml.getHtmlWithoutJavaScript()}
-        showJavaScriptRemovaleNotice = ${node.context.inBackend && !props.renderJavaScript && this.postProcessedHtml.hasJavaScript()}
+        showJavaScriptRemovaleNotice = ${renderingMode.isEdit && !props.renderJavaScript && this.postProcessedHtml.hasJavaScript()}
 
         renderer = afx`
             <div class="code-q-html-content">
                 {props.htmlIsValid ? props.sanitizedHtml : null}
-                <div @if.show={node.context.inBackend && !props.htmlIsValid} style="margin: 0.5rem 0; background: red; padding: 1rem;">
+                <div @if.show={renderingMode.isEdit && !props.htmlIsValid} style="margin: 0.5rem 0; background: red; padding: 1rem;">
                     {String.replace(I18n.translate('NEOSidekick.HtmlContent:NodeTypes.Content.Html:htmlInvalidNotice'), '%s', '<br/><code style="display: block; margin: 0.5rem 0; background: grey; padding: 0.5rem;">' + String.htmlSpecialChars(props.html) + '</code><br/>')}
                     <ul>
                         {Array.join(Array.map(props.postProcessedHtml.getErrors(), item => '<li>' + item.message + '</li>'), '')}
                     </ul>
 
                 </div>
-                <div @if.show={node.context.inBackend && props.postProcessedHtml.hasAutofixedClosingTags()} style="background: orange; padding: 1rem;">
+                <div @if.show={renderingMode.isEdit && props.postProcessedHtml.hasAutofixedClosingTags()} style="background: orange; padding: 1rem;">
                     {I18n.translate('NEOSidekick.HtmlContent:NodeTypes.Content.Html:hasAutofixedClosingTagsNotice')}
                 </div>
                 <div @if.show={props.showJavaScriptRemovaleNotice} style="background: orange; padding: 1rem;">
                     {I18n.translate('NEOSidekick.HtmlContent:NodeTypes.Content.Html:javaScriptRemovalNotice')}
                 </div>
-                <style @if.show={node.context.inBackend}>{'
+                <style @if.show={renderingMode.isEdit}>{'
                     .code-q-html-content div[class^="style__notInlineEditableOverlay"] {
                         background: transparent;
                     }
