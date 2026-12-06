@@ -10,9 +10,10 @@
         "html"
     ],
     "require": {
+        "php": "^8.2",
         "ext-dom": "*",
         "ext-libxml": "*",
-        "neos/neos": "~5.0 || ~7.0 || ~8.0 || dev-master"
+        "neos/neos": "^9.0"
     },
     "authors": [
         {
