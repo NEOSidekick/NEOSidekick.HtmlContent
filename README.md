@@ -79,7 +79,7 @@ The command tags the nodes in the live workspace. Other workspaces get the tags 
 
 1. Still on Neos 8 with 2.x: if your content contains `CodeQ.HtmlContent:Content.Html` nodes, run the node migration of 2.x, which renames them to `NEOSidekick.HtmlContent:Content.Html`: `./flow node:migrate 20240619160000`. 3.x no longer contains this migration.
 2. Upgrade to Neos 9 and 3.x and migrate the content.
-3. Run `./flow htmlcontent:tagnodes`, so that the HTML content nodes are protected again.
+3. Run `./flow htmlcontent:tagnodes`, so that the HTML content nodes are protected again. Until then, every editor can edit, hide, move and remove the migrated HTML content nodes. Run it again after every later site import.
 
 In the backend preview mode, the HTML content is now rendered like in the frontend, including JavaScript. 2.x removed the JavaScript in every backend mode.
 
