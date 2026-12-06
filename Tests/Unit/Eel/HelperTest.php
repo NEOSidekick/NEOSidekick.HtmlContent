@@ -42,7 +42,7 @@ class HelperTest extends UnitTestCase
         }
     }
 
-    public function htmlDataProvider()
+    public static function htmlDataProvider()
     {
         // input, expectedOutput, expectErrors, expectAutofix, expectJavaScript
         return [
