@@ -76,7 +76,7 @@ prototype(YOUR.PACKAGE:Content.Html) < prototype(Neos.Neos:ContentComponent) {
 
 ## License
 
-Licensed under MIT, see [LICENSE](LICENSE)
+Licensed under the GNU General Public License v3.0 or later, see [LICENSE](LICENSE).
 
 ## Contribution
 
